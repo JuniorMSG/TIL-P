@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors Examples</title>
+    <style>
+        /* 기본 스타일 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* 1. 기본 선택자 */
+        /* 전체 선택자 */
+        .basic-selectors * {
+            margin-bottom: 10px;
+        }
+
+        /* 태그 선택자 */
+        .basic-selectors p {
+            color: #666;
+        }
+
+        /* 클래스 선택자 */
+        .highlight {
+            background-color: yellow;
+        }
+
+        /* ID 선택자 */
+        #unique {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* 2. 결합자 선택자 */
+        /* 자식 선택자 */
+        .parent > .child {
+            border-left: 3px solid blue;
+            padding-left: 10px;
+        }
+
+        /* 자손 선택자 */
+        .ancestor .descendant {
+            font-style: italic;
+        }
+
+        /* 인접 형제 선택자 */
+        .sibling + p {
+            color: green;
+        }
+
+        /* 일반 형제 선택자 */
+        .sibling ~ span {
+            background-color: #f0f0f0;
+            padding: 2px 5px;
+        }
+
+        /* 3. 속성 선택자 */
+        [data-type] {
+            border-bottom: 1px dashed #999;
+        }
+
+        [data-type="important"] {
+            color: red;
+        }
+
+        [title^="Start"] {
+            font-weight: bold;
+        }
+
+        [class*="text"] {
+            font-family: monospace;
+        }
+
+        [href$=".pdf"] {
+            background: url('pdf-icon.png') no-repeat;
+            padding-left: 20px;
+        }
+
+        /* 4. 가상 클래스 */
+        .pseudo-classes a:hover {
+            color: red;
+            text-decoration: none;
+        }
+
+        .pseudo-classes p:first-child {
+            font-weight: bold;
+        }
+
+        .pseudo-classes li:nth-child(odd) {
+            background-color: #f5f5f5;
+        }
+
+        .pseudo-classes input:focus {
+            outline: 2px solid blue;
+        }
+
+        /* 5. 가상 요소 */
+        .pseudo-elements p::first-letter {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .pseudo-elements p::selection {
+            background-color: yellow;
+            color: black;
+        }
+
+        .pseudo-elements li::before {
+            content: "→ ";
+            color: blue;
+        }
+
+        /* 6. 구조적 가상 클래스 */
+        .structural :first-child {
+            font-weight: bold;
+        }
+
+        .structural :last-child {
+            font-style: italic;
+        }
+
+        .structural :nth-child(2n) {
+            background-color: #f0f0f0;
+        }
+
+        /* 7. 부정 선택자 */
+        .negation p:not(.exclude) {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+<h1>CSS Selectors Examples</h1>
+
+<section class="basic-selectors">
+    <h2>1. 기본 선택자</h2>
+    <p>기본 문단입니다.</p>
+    <p class="highlight">하이라이트된 문단입니다.</p>
+    <p id="unique">유니크한 ID를 가진 문단입니다.</p>
+</section>
+
+<section class="combinators">
+    <h2>2. 결합자 선택자</h2>
+    <div class="parent">
+        <p class="child">자식 요소입니다.</p>
+    </div>
+    <div class="ancestor">
+        <div>
+            <p class="descendant">자손 요소입니다.</p>
+        </div>
+    </div>
+    <p class="sibling">형제 요소의 기준입니다.</p>
+    <p>인접한 형제입니다.</p>
+    <span>일반 형제 1</span>
+    <span>일반 형제 2</span>
+</section>
+
+<section class="attribute-selectors">
+    <h2>3. 속성 선택자</h2>
+    <p data-type="important">중요한 문단입니다.</p>
+    <p data-type="normal">일반 문단입니다.</p>
+    <p title="Start here">시작 문단입니다.</p>
+    <p class="text-special">특별한 텍스트입니다.</p>
+    <a href="document.pdf">PDF 문서</a>
+</section>
+
+<section class="pseudo-classes">
+    <h2>4. 가상 클래스</h2>
+    <p>첫 번째 문단입니다.</p>
+    <p>두 번째 문단입니다.</p>
+    <a href="#">호버 효과를 확인하세요</a>
+    <ul>
+        <li>항목 1</li>
+        <li>항목 2</li>
+        <li>항목 3</li>
+    </ul>
+    <input type="text" placeholder="포커스 효과를 확인하세요">
+</section>
+
+<section class="pseudo-elements">
+    <h2>5. 가상 요소</h2>
+    <p>첫 글자가 크게 표시됩니다.</p>
+    <p>텍스트를 선택해보세요.</p>
+    <ul>
+        <li>화살표가 앞에 붙습니다</li>
+        <li>여기도 화살표가 붙습니다</li>
+    </ul>
+</section>
+
+<section class="structural">
+    <h2>6. 구조적 가상 클래스</h2>
+    <div>
+        <p>첫 번째 요소</p>
+        <p>두 번째 요소</p>
+        <p>세 번째 요소</p>
+        <p>네 번째 요소</p>
+    </div>
+</section>
+
+<section class="negation">
+    <h2>7. 부정 선택자</h2>
+    <p>이 문단은 파란색입니다.</p>
+    <p class="exclude">이 문단은 제외됩니다.</p>
+    <p>이 문단도 파란색입니다.</p>
+</section>
+</body>
+</html>

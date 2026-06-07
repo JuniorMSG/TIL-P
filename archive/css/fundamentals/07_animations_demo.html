@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Animations Examples</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .demo-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 200px;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+
+    /* 1. 기본 트랜지션 */
+    .transition-box {
+      width: 100px;
+      height: 100px;
+      background-color: #3498db;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .transition-box:hover {
+      background-color: #e74c3c;
+      transform: scale(1.2) rotate(45deg);
+    }
+
+    /* 2. 키프레임 애니메이션 */
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-50px);
+      }
+    }
+
+    .bounce-box {
+      width: 100px;
+      height: 100px;
+      background-color: #2ecc71;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    /* 3. 로딩 스피너 */
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #3498db;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* 4. 페이드 인/아웃 */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-out;
+    }
+
+    /* 5. 진동 효과 */
+    @keyframes shake {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-10px);
+      }
+      20%, 40%, 60%, 80% {
+        transform: translateX(10px);
+      }
+    }
+
+    .shake-box {
+      width: 100px;
+      height: 100px;
+      background-color: #9b59b6;
+      cursor: pointer;
+    }
+
+    .shake-box:hover {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    /* 6. 펄스 효과 */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .pulse-box {
+      width: 100px;
+      height: 100px;
+      background-color: #e74c3c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    /* 7. 슬라이드 효과 */
+    @keyframes slideIn {
+      from {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .slide-box {
+      width: 200px;
+      padding: 20px;
+      background-color: #f1c40f;
+      animation: slideIn 1s ease-out;
+    }
+
+    /* 8. 3D 플립 */
+    .flip-container {
+      perspective: 1000px;
+      width: 200px;
+      height: 200px;
+    }
+
+    .flip-box {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      cursor: pointer;
+    }
+
+    .flip-box:hover {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .flip-front {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .flip-back {
+      background-color: #e74c3c;
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    /* 9. 무지개 텍스트 */
+    @keyframes rainbow {
+      0% { color: red; }
+      14% { color: orange; }
+      28% { color: yellow; }
+      42% { color: green; }
+      57% { color: blue; }
+      71% { color: indigo; }
+      85% { color: violet; }
+      100% { color: red; }
+    }
+
+    .rainbow-text {
+      font-size: 2em;
+      font-weight: bold;
+      animation: rainbow 5s linear infinite;
+    }
+
+    /* 10. 로딩 닷츠 */
+    .loading-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 20px;
+      height: 20px;
+      background-color: #3498db;
+      border-radius: 50%;
+      animation: dotPulse 1s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>CSS Animations Examples</h1>
+
+  <!-- 1. 기본 트랜지션 -->
+  <section>
+    <h2>1. 기본 트랜지션</h2>
+    <div class="demo-area">
+      <div class="transition-box"></div>
+    </div>
+    <p>호버하여 효과를 확인하세요</p>
+  </section>
+
+  <!-- 2. 키프레임 애니메이션 -->
+  <section>
+    <h2>2. 키프레임 애니메이션 (바운스)</h2>
+    <div class="demo-area">
+      <div class="bounce-box"></div>
+    </div>
+  </section>
+
+  <!-- 3. 로딩 스피너 -->
+  <section>
+    <h2>3. 로딩 스피너</h2>
+    <div class="demo-area">
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <!-- 4. 페이드 인 -->
+  <section>
+    <h2>4. 페이드 인</h2>
+    <div class="demo-area">
+      <div class="fade-in">
+        <h3>페이드 인 텍스트</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 진동 효과 -->
+  <section>
+    <h2>5. 진동 효과</h2>
+    <div class="demo-area">
+      <div class="shake-box"></div>
+    </div>
+    <p>호버하여 효과를 확인하세요</p>
+  </section>
+
+  <!-- 6. 펄스 효과 -->
+  <section>
+    <h2>6. 펄스 효과</h2>
+    <div class="demo-area">
+      <div class="pulse-box"></div>
+    </div>
+  </section>
+
+  <!-- 7. 슬라이드 효과 -->
+  <section>
+    <h2>7. 슬라이드 효과</h2>
+    <div class="demo-area">
+      <div class="slide-box">
+        슬라이드 인 콘텐츠
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 3D 플립 -->
+  <section>
+    <h2>8. 3D 플립</h2>
+    <div class="demo-area">
+      <div class="flip-container">
+        <div class="flip-box">
+          <div class="flip-front">앞면</div>
+          <div class="flip-back">뒷면</div>
+        </div>
+      </div>
+    </div>
+    <p>호버하여 효과를 확인하세요</p>
+  </section>
+
+  <!-- 9. 무지개 텍스트 -->
+  <section>
+    <h2>9. 무지개 텍스트</h2>
+    <div class="demo-area">
+      <div class="rainbow-text">Rainbow Text</div>
+    </div>
+  </section>
+
+  <!-- 10. 로딩 닷츠 -->
+  <section>
+    <h2>10. 로딩 닷츠</h2>
+    <div class="demo-area">
+      <div class="loading-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

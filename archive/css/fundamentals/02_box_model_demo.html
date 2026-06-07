@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box Model Examples</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    /* 1. 기본 박스 모델 */
+    .basic-box {
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid #3498db;
+      margin: 30px;
+      background-color: #ecf0f1;
+    }
+
+    /* 2. box-sizing 예제 */
+    .box-sizing-demo {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .content-box {
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid #e74c3c;
+      box-sizing: content-box;
+      background-color: #ffd7d7;
+    }
+
+    .border-box {
+      width: 200px;
+      height: 100px;
+      padding: 20px;
+      border: 5px solid #2ecc71;
+      box-sizing: border-box;
+      background-color: #d4ffea;
+    }
+
+    /* 3. 마진 상쇄 데모 */
+    .margin-collapse {
+      background-color: #f9f9f9;
+      padding: 1px; /* 마진 상쇄 방지를 위한 패딩 */
+    }
+
+    .collapse-box {
+      width: 200px;
+      height: 50px;
+      margin: 30px;
+      background-color: #9b59b6;
+      color: white;
+      text-align: center;
+      line-height: 50px;
+    }
+
+    /* 4. 인라인 vs 블록 */
+    .display-types span {
+      background-color: #f1c40f;
+      padding: 10px;
+      margin: 5px;
+      border: 2px solid #f39c12;
+    }
+
+    .display-types div {
+      background-color: #3498db;
+      padding: 10px;
+      margin: 5px;
+      border: 2px solid #2980b9;
+      color: white;
+    }
+
+    /* 5. 패딩과 마진 방향 */
+    .spacing-demo {
+      width: 200px;
+      background-color: #95a5a6;
+      color: white;
+    }
+
+    .padding-all {
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .padding-sides {
+      padding-left: 20px;
+      padding-right: 20px;
+      margin-bottom: 20px;
+    }
+
+    .padding-individual {
+      padding: 10px 20px 30px 40px; /* 상 우 하 좌 */
+      margin-bottom: 20px;
+    }
+
+    /* 6. 테두리 스타일 */
+    .border-styles div {
+      width: 150px;
+      height: 50px;
+      margin: 10px;
+      background-color: #fff;
+    }
+
+    .solid-border {
+      border: 3px solid #333;
+    }
+
+    .dashed-border {
+      border: 3px dashed #333;
+    }
+
+    .dotted-border {
+      border: 3px dotted #333;
+    }
+
+    .double-border {
+      border: 3px double #333;
+    }
+
+    .rounded-border {
+      border: 3px solid #333;
+      border-radius: 10px;
+    }
+
+    /* 7. 그림자 효과 */
+    .shadow-demo div {
+      width: 200px;
+      height: 100px;
+      margin: 20px;
+      background-color: white;
+      padding: 20px;
+    }
+
+    .box-shadow-basic {
+      box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .box-shadow-inset {
+      box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .box-shadow-multiple {
+      box-shadow:
+              3px 3px 5px rgba(0, 0, 0, 0.2),
+              -3px -3px 5px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+<h1>CSS Box Model Examples</h1>
+
+<section>
+  <h2>1. 기본 박스 모델</h2>
+  <div class="basic-box">
+    이것은 기본 박스 모델입니다. content, padding, border, margin으로 구성됩니다.
+  </div>
+</section>
+
+<section>
+  <h2>2. box-sizing 비교</h2>
+  <div class="box-sizing-demo">
+    <div class="content-box">
+      content-box
+    </div>
+    <div class="border-box">
+      border-box
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3. 마진 상쇄 데모</h2>
+  <div class="margin-collapse">
+    <div class="collapse-box">Box 1</div>
+    <div class="collapse-box">Box 2</div>
+  </div>
+</section>
+
+<section>
+  <h2>4. 인라인 vs 블록 요소</h2>
+  <div class="display-types">
+    <span>인라인 요소 1</span>
+    <span>인라인 요소 2</span>
+    <span>인라인 요소 3</span>
+
+    <div>블록 요소 1</div>
+    <div>블록 요소 2</div>
+    <div>블록 요소 3</div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 패딩과 마진 방향</h2>
+  <div class="spacing-demo">
+    <div class="padding-all">모든 방향 패딩</div>
+    <div class="padding-sides">좌우 패딩</div>
+    <div class="padding-individual">개별 방향 패딩</div>
+  </div>
+</section>
+
+<section>
+  <h2>6. 테두리 스타일</h2>
+  <div class="border-styles">
+    <div class="solid-border">Solid Border</div>
+    <div class="dashed-border">Dashed Border</div>
+    <div class="dotted-border">Dotted Border</div>
+    <div class="double-border">Double Border</div>
+    <div class="rounded-border">Rounded Border</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. 그림자 효과</h2>
+  <div class="shadow-demo">
+    <div class="box-shadow-basic">기본 그림자</div>
+    <div class="box-shadow-inset">안쪽 그림자</div>
+    <div class="box-shadow-multiple">다중 그림자</div>
+  </div>
+</section>
+</body>
+</html>
